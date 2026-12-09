@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="card">
+    <div class="head">
+      <img src="icons/icon48.png" alt="Shiv">
+      <div>
+        <h1>SHIV PRIVACY BLUR</h1>
+        <p>WhatsApp Web सुरक्षा कवच</p>
+      </div>
+    </div>
+
+    <label class="row main">
+      <span>ब्लर चालू</span>
+      <input type="checkbox" id="enabled"><i class="sw"></i>
+    </label>
+
+    <div class="range">
+      <div class="rl"><span>धुंधलापन</span><b id="bv">8px</b></div>
+      <input type="range" id="blur" min="3" max="20" step="1">
+    </div>
+
+    <label class="row"><span>चैट लिस्ट (बाएँ)</span><input type="checkbox" id="chatList"><i class="sw"></i></label>
+    <label class="row"><span>चैट हेडर (नाम/फोटो)</span><input type="checkbox" id="header"><i class="sw"></i></label>
+    <label class="row"><span>टाइप करने का बॉक्स</span><input type="checkbox" id="footer"><i class="sw"></i></label>
+
+    <div class="hint">शॉर्टकट: <kbd>Alt</kbd> + <kbd>B</kbd></div>
+    <div class="foot">© Shiv Computer · shivtool.github.io</div>
+  </div>
+<script src="popup.js"></script>
+</body>
+</html>

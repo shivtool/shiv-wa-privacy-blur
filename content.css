@@ -1,0 +1,53 @@
+/* Shiv Privacy Blur — हर चीज़ धुंधली, सिर्फ़ hover वाली साफ़ */
+html { --shiv-blur: 8px; }
+
+/* 1) चैट के मैसेज — JS हर मैसेज पर .shiv-msg लगाता है, hover पर .shiv-active */
+html.shiv-on #main .shiv-msg {
+  filter: blur(var(--shiv-blur));
+  transition: filter .15s ease;
+}
+html.shiv-on #main .shiv-msg.shiv-active {
+  filter: none;
+}
+
+/* 2) बाएँ तरफ़ की चैट लिस्ट */
+html.shiv-on.shiv-list #pane-side [role="listitem"],
+html.shiv-on.shiv-list #pane-side [role="row"] {
+  filter: blur(var(--shiv-blur));
+  transition: filter .15s ease;
+}
+html.shiv-on.shiv-list #pane-side [role="listitem"]:hover,
+html.shiv-on.shiv-list #pane-side [role="row"]:hover {
+  filter: none;
+}
+
+/* 3) ऊपर चैट हेडर (नाम / फोटो) */
+html.shiv-on.shiv-header #main header {
+  filter: blur(var(--shiv-blur));
+  transition: filter .15s ease;
+}
+html.shiv-on.shiv-header #main header:hover {
+  filter: none;
+}
+
+/* 4) नीचे टाइप करने का बॉक्स */
+html.shiv-on.shiv-footer #main footer {
+  filter: blur(var(--shiv-blur));
+  transition: filter .15s ease;
+}
+html.shiv-on.shiv-footer #main footer:hover,
+html.shiv-on.shiv-footer #main footer:focus-within {
+  filter: none;
+}
+
+/* छोटा संकेत-बैज (नीचे दाएँ) */
+#shiv-badge {
+  position: fixed; right: 14px; bottom: 14px; z-index: 2147483647;
+  padding: 6px 12px; border-radius: 999px;
+  font: 600 12px/1 Rajdhani, Poppins, system-ui, sans-serif; letter-spacing: .5px;
+  color: #f5c542; background: rgba(12,14,24,.82);
+  border: 1px solid rgba(245,197,66,.55);
+  backdrop-filter: blur(6px);
+  opacity: 0; pointer-events: none; transition: opacity .25s;
+}
+#shiv-badge.show { opacity: 1; }
