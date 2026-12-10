@@ -13,7 +13,7 @@
   }
 
 
-  // ---- मैसेज पहचान + hover ----
+  // ---- msg_identification + hover ----
   const MSG_SEL = '#main [data-id], #main [role="row"]';
   function tag() {
     document.querySelectorAll(MSG_SEL).forEach((el) => {
@@ -37,7 +37,7 @@
     const p = m[1].split(',').map(parseFloat);
     return p.length < 4 || p[3] > 0.3;
   }
-  // पॉइंटर मैसेज-बबल पर है या नहीं
+  // Pointer is over a row if it's over a button, image, video, canvas, or an element with a background color.
   function rowUnder(t) {
     if (!(t instanceof Element)) return null;
     const row = t.closest('.shiv-msg');
@@ -81,7 +81,7 @@
     flash.t = setTimeout(() => b.classList.remove('show'), 1400);
   }
 
-  // शॉर्टकट: Alt + B  = ब्लर चालू/बंद
+  // Shortcut: Alt+B to toggle blur on/off
   document.addEventListener('keydown', (e) => {
     if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyB') {
       e.preventDefault();
